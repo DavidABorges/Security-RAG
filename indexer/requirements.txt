@@ -1,0 +1,6 @@
+requests
+pypdf
+python-docx
+qdrant-client
+langchain-text-splitters
+fonttools
