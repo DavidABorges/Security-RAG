@@ -1,0 +1,42 @@
+services:
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+
+    container_name: open-webui
+
+    restart: unless-stopped
+
+    ports:
+      - "3000:8080"
+
+    volumes:
+      - ./openwebui-data:/app/backend/data
+
+    environment:
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+
+    networks:
+      - security-rag
+
+  qdrant:
+    image: qdrant/qdrant:latest
+
+    container_name: qdrant
+
+    restart: unless-stopped
+
+    ports:
+      - "6333:6333"
+
+    volumes:
+      - ./qdrant-data:/qdrant/storage
+
+    networks:
+      - security-rag
+
+
+
+networks:
+  security-rag:
+    driver: bridge
