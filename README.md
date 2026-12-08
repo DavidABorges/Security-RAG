@@ -4,6 +4,8 @@
 
 Security-RAG is a fully local Retrieval-Augmented Generation (RAG) platform designed for cybersecurity documentation.
 
+NOTE: Although the RAG portion of this project is "complete", there will be continuation of Zero Trust implementation according to the Agentic Trust Framework (ATF) by the Cloud Security Alliance (CSA). The desired end result will include identity, observability, validation, and alerting. This implementation only includes segmentation, as the RAG is being blocked from reaching the internet via local host firewall policies.
+
 Features:
 
 - Local LLM inference using Ollama
